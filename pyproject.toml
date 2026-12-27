@@ -1,0 +1,28 @@
+[project]
+name = "slicele-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Np3-0", email = "obnathan3@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "pyrate-limiter>=4.6.0",
+    "python-dotenv>=1.2.5",
+    "supabase>=2.34.3",
+]
+
+[project.scripts]
+slicele-backend = "slicele_backend:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "workers-py>=1.17.10",
+    "workers-runtime-sdk>=1.9.7",
+]

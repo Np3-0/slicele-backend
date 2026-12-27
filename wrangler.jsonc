@@ -1,0 +1,11 @@
+{
+  "name": "slicele-backend",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["python_workers"],
+  "vars": {
+    "STORAGE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co/storage/v1/object/public/",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Ng5ufANVE28lriIZBW2mew_ik93V0_Z",
+    "SUPABASE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co"
+  }
+}
