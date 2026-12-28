@@ -6,6 +6,9 @@
   "vars": {
     "STORAGE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co/storage/v1/object/public/",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Ng5ufANVE28lriIZBW2mew_ik93V0_Z",
-    "SUPABASE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co"
+    "SUPABASE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co",
+    "triggers": {
+        "crons": ["0 0 * * *"]
+    }
   }
 }
