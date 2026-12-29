@@ -1,16 +1,24 @@
 from fastapi import FastAPI, Request, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from workers import WorkerEntrypoint, Response, asgi
-from supabase import create_client, Client, AuthError, AsyncClient, acreate_client
+from fastapi.middleware.cors import CORSMiddleware
+from workers import WorkerEntrypoint, asgi
+from supabase import AuthError, AsyncClient, acreate_client
 import logging
 from datetime import datetime, timezone, timedelta
 
 app = FastAPI()
 bearer = HTTPBearer()
 
-def get_admin_client(req: Request) -> Client:
+app.add_middleware(
+    CORSMiddleware,
+    allow_headers=["Authorization"],
+    allow_methods=["DELETE"],
+    allow_origins=["localhost:5173", "slicele.dev"]
+)
+
+def get_admin_client(req: Request) -> AsyncClient:
     env = req.scope['env']
-    return create_client(env.SUPABASE_URL, env.SECRET_KEY)
+    return acreate_client(env.SUPABASE_URL, env.SECRET_KEY)
 
 async def get_files(supabase: AsyncClient, bucket_name: str, folder: datetime):
     files = []
@@ -50,7 +58,7 @@ async def daily_switch(env):
     await delete_docs(supabase, "posts", week_ago)
     return
 
-async def cur_user_id(creds: HTTPAuthorizationCredentials = Depends(bearer), supabase: Client = Depends(get_admin_client)) -> str:
+async def cur_user_id(creds: HTTPAuthorizationCredentials = Depends(bearer), supabase: AsyncClient = Depends(get_admin_client)) -> str:
     try:
         res = supabase.auth.get_user(creds.credentials)
     except AuthError as e:
@@ -61,7 +69,7 @@ async def cur_user_id(creds: HTTPAuthorizationCredentials = Depends(bearer), sup
     return res.user.id
 
 @app.delete("/delete_account", status_code = 204)
-def delete_account(id: str = Depends(cur_user_id), supabase: Client = Depends(get_admin_client)):
+def delete_account(id: str = Depends(cur_user_id), supabase: AsyncClient = Depends(get_admin_client)):
     try:
         supabase.table("users").delete().eq("user_id", id).execute()
         supabase.auth.admin.delete_user(id)
