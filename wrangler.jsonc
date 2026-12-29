@@ -1,14 +1,34 @@
 {
-  "name": "slicele-backend",
-  "main": "src/main.py",
-  "compatibility_date": "2026-12-23",
-  "compatibility_flags": ["python_workers"],
-  "vars": {
-    "STORAGE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co/storage/v1/object/public/",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Ng5ufANVE28lriIZBW2mew_ik93V0_Z",
-    "SUPABASE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co",
-    "triggers": {
-        "crons": ["0 0 * * *"]
+    "name": "slicele-backend",
+    "main": "src/main.py",
+    "compatibility_date": "2026-12-23",
+    "compatibility_flags": [
+        "python_workers"
+    ],
+    "vars": {
+        "STORAGE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co/storage/v1/object/public/",
+        "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Ng5ufANVE28lriIZBW2mew_ik93V0_Z",
+        "SUPABASE_URL": "https://nsmjowxlsacelbnjmdxi.supabase.co",
+        "triggers": {
+            "crons": [
+                "0 0 * * *"
+            ]
+        }
+    },
+    "observability": {
+        "logs": {
+            "enabled": true,
+            "head_sampling_rate": 1,
+            "invocation_logs": true,
+            "persist": true
+        },
+        "traces": {
+            "enabled": false,
+            "head_sampling_rate": 1,
+            "persist": true
+        },
+        "issue_detection": {
+            "enabled": false
+        }
     }
-  }
 }
